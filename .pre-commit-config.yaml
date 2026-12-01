@@ -1,0 +1,15 @@
+# 本機 commit 前先掃描密碼、金鑰等敏感資訊。
+# 使用方式：pip install pre-commit && pre-commit install
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.2
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: check-links
+        name: check internal links
+        entry: python3 scripts/check_links.py
+        language: system
+        pass_filenames: false
+        files: ^docs/
