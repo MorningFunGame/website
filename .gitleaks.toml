@@ -1,0 +1,15 @@
+# 沿用 gitleaks 內建規則，並額外攔截公開 repo 不該出現的個人資料。
+[extend]
+useDefault = true
+
+[[rules]]
+id = "email-address"
+description = "信箱（公開 repo 不放個人資料）"
+regex = '''[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'''
+keywords = ["@"]
+
+[[rules]]
+id = "money-amount"
+description = "費用或金額（公開 repo 不放費用）"
+regex = '''(?i)(NT\$|NTD|TWD|USD|US\$)\s?[0-9][0-9,\.]*'''
+keywords = ["nt$", "ntd", "twd", "usd", "us$"]
